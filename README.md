@@ -31,6 +31,15 @@ const code = await run(['info', '--', 'node', 'server.js'], io);
 if (code !== 0) process.exit(code);
 ```
 
+## Command line
+
+Run it from a clone of this repository:
+
+```sh
+npm ci && npm run build
+node dist/bin.js tools -- node path/to/your-server.js
+```
+
 ## Public API
 
 - `run(argv: string[], io: CliIO, deps?: CliDeps): Promise<number>`: Executes the CLI. Returns 0 for success, 1 for findings or domain failures (e.g., tool timeout, error), and 2 for usage, parsing, or I/O errors.
